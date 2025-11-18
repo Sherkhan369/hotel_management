@@ -1,8 +1,12 @@
-import { rooms } from './data/rooms.js';
-import { customers } from './data/customers.js';
+import { rooms as defaultRooms } from './data/rooms.js';
+import { customers as defaultCustomers } from './data/customers.js';
 import { renderRooms, renderCustomers } from './ui/ui-render.js';
+import { saveData, loadData } from './data/local-storage.js';
 
 console.log("App started");
+
+let rooms = loadData('rooms') || defaultRooms;
+let customers = loadData('customers') || defaultCustomers;
 
 const navLinks = document.querySelectorAll('aside nav ul li a');
 const content = document.getElementById('content');
@@ -19,6 +23,7 @@ function addRoom(e) {
         status
     };
     rooms.push(newRoom);
+    saveData('rooms', rooms);
     renderRooms(rooms);
 }
 
