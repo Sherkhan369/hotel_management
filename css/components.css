@@ -27,3 +27,42 @@
 .customer-card h3 {
     margin-top: 0;
 }
+
+#add-form-container {
+    margin-bottom: 1rem;
+}
+
+#add-room-form {
+    background-color: var(--white-color);
+    border: 1px solid var(--light-grey);
+    border-radius: 5px;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+#add-room-form h3 {
+    margin-top: 0;
+}
+
+#add-room-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+#add-room-form input,
+#add-room-form select {
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--light-grey);
+    border-radius: 5px;
+}
+
+#add-room-form button {
+    background-color: var(--highlight-color);
+    color: var(--white-color);
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+}

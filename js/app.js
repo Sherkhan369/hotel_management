@@ -7,6 +7,21 @@ console.log("App started");
 const navLinks = document.querySelectorAll('aside nav ul li a');
 const content = document.getElementById('content');
 
+function addRoom(e) {
+    e.preventDefault();
+    const category = document.getElementById('category').value;
+    const price = parseInt(document.getElementById('price').value);
+    const status = document.getElementById('status').value;
+    const newRoom = {
+        id: rooms.length + 1,
+        category,
+        price,
+        status
+    };
+    rooms.push(newRoom);
+    renderRooms(rooms);
+}
+
 function navigate(e) {
     e.preventDefault();
     const targetId = e.target.getAttribute('href').substring(1);
@@ -36,6 +51,12 @@ function navigate(e) {
 }
 
 navLinks.forEach(link => link.addEventListener('click', navigate));
+
+content.addEventListener('submit', (e) => {
+    if (e.target.id === 'add-room-form') {
+        addRoom(e);
+    }
+});
 
 // Initially render the dashboard
 content.innerHTML = '<h2>Dashboard</h2>';
