@@ -1,68 +1,81 @@
-.item-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 1rem;
-}
-
-.room-card {
-    background-color: var(--white-color);
-    border: 1px solid var(--light-grey);
-    border-radius: 5px;
-    padding: 1rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.room-card h3 {
-    margin-top: 0;
-}
-
-.customer-card {
-    background-color: var(--white-color);
-    border: 1px solid var(--light-grey);
-    border-radius: 5px;
-    padding: 1rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.customer-card h3 {
-    margin-top: 0;
-}
-
-#add-form-container {
-    margin-bottom: 1rem;
-}
-
-#add-room-form {
-    background-color: var(--white-color);
-    border: 1px solid var(--light-grey);
-    border-radius: 5px;
-    padding: 1rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-#add-room-form h3 {
-    margin-top: 0;
-}
-
-#add-room-form label {
-    display: block;
-    margin-bottom: 0.5rem;
-}
-
-#add-room-form input,
-#add-room-form select {
-    width: 100%;
-    padding: 0.5rem;
-    margin-bottom: 1rem;
-    border: 1px solid var(--light-grey);
-    border-radius: 5px;
-}
-
-#add-room-form button {
-    background-color: var(--highlight-color);
-    color: var(--white-color);
+.btn {
+    padding: 0.75rem 1.5rem;
     border: none;
-    padding: 0.5rem 1rem;
     border-radius: 5px;
     cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-color);
+}
+
+.card {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #555;
+}
+
+.card .stat {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    text-align: right;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+    box-shadow: var(--card-shadow);
+}
+
+thead {
+    background-color: var(--sidebar-bg);
+    color: var(--text-light);
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+.status-booked {
+    color: #ff9800;
+    font-weight: bold;
+}
+
+.status-checked-in {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.status-checked-out {
+    color: #f44336;
+    font-weight: bold;
 }

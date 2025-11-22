@@ -8,14 +8,14 @@
     <link rel="stylesheet" href="css/components.css">
 </head>
 <body>
-    <header>
-        <h1>Hotel Management System</h1>
-    </header>
-    <main>
-        <aside>
-            <nav>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Hotel Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
                 <ul>
-                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li class="active"><a href="#dashboard">Dashboard</a></li>
                     <li><a href="#rooms">Rooms</a></li>
                     <li><a href="#bookings">Bookings</a></li>
                     <li><a href="#customers">Customers</a></li>
@@ -24,13 +24,62 @@
                 </ul>
             </nav>
         </aside>
-        <section id="content">
-            <!-- Content will be dynamically rendered here -->
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2025 Hotel Management System</p>
-    </footer>
+        <main class="main-content">
+            <header class="main-header">
+                <h1>Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary">Add Booking</button>
+                </div>
+            </header>
+            <section class="dashboard-overview">
+                <div class="card">
+                    <h3>Occupancy Rate</h3>
+                    <p class="stat">65%</p>
+                </div>
+                <div class="card">
+                    <h3>Available Rooms</h3>
+                    <p class="stat">35</p>
+                </div>
+                <div class="card">
+                    <h3>Total Earnings</h3>
+                    <p class="stat">$12,500</p>
+                </div>
+                <div class="card">
+                    <h3>Pending Check-ins</h3>
+                    <p class="stat">10</p>
+                </div>
+            </section>
+            <section class="recent-activity">
+                <div class="activity-list">
+                    <h2>Recent Bookings</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Guest Name</th>
+                                <th>Room Type</th>
+                                <th>Check-in Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Doe</td>
+                                <td>Deluxe Room</td>
+                                <td>2025-11-20</td>
+                                <td><span class="status-booked">Booked</span></td>
+                            </tr>
+                            <tr>
+                                <td>Jane Smith</td>
+                                <td>Suite</td>
+                                <td>2025-11-22</td>
+                                <td><span class="status-checked-in">Checked-in</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
     <script src="js/app.js" type="module"></script>
 </body>
 </html>

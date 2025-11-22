@@ -1,16 +1,16 @@
-const customers = [
-    {
-        id: 1,
-        name: 'John Doe',
-        email: 'john.doe@example.com',
-        phone: '123-456-7890'
-    },
-    {
-        id: 2,
-        name: 'Jane Smith',
-        email: 'jane.smith@example.com',
-        phone: '098-765-4321'
-    }
-];
 
-export { customers };
+import { saveDB } from './local-storage.js';
+
+export function addCustomer(db, customer) {
+    const newCustomer = {
+        id: db.customers.length > 0 ? Math.max(...db.customers.map(c => c.id)) + 1 : 1,
+        ...customer
+    };
+    db.customers.push(newCustomer);
+    saveDB(db);
+    return newCustomer;
+}
+
+export function getCustomerById(db, id) {
+    return db.customers.find(c => c.id === id);
+}
